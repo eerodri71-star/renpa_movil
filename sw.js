@@ -1,5 +1,5 @@
-const CACHE='renpa-movil-mapa-v39';
-const CORE=['index.html','js/punto-original.js?v=37','data/punto-indice.json?v=37','data/punto-original.bin?v=37','css/styles.css?v=39','js/public.js?v=39','js/tutorial.js?v=39','manifest.webmanifest','assets/cabecera.png','icon-180.png','icon-192.png','icon-512.png','data/estadisticas.js?v=37','data/RENPA_datos.js','data/RENPA_geo.js','data/RENPA_espacios_completos.js','config-publicacion.js','correcciones-iniciales.js?v=37','cargar-correcciones.js?v=37'];
+const CACHE='renpa-movil-mapa-v310';
+const CORE=['index.html','js/punto-original.js?v=37','data/punto-indice.json?v=37','data/punto-original.bin?v=37','css/styles.css?v=310','js/public.js?v=310','js/tutorial.js?v=310','manifest.webmanifest','assets/cabecera.png','icon-180.png','icon-192.png','icon-512.png','data/estadisticas.js?v=37','data/RENPA_datos.js','data/RENPA_geo.js','data/RENPA_espacios_completos.js','config-publicacion.js','correcciones-iniciales.js?v=37','cargar-correcciones.js?v=37'];
 const absolute=p=>new URL(p,self.registration.scope).href;
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const c=await caches.open(CACHE);

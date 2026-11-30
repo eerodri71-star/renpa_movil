@@ -764,8 +764,8 @@
  const mapaControles39=document.querySelector('.mapaControles');ajustes39.append(mapaControles39);capas39.append($panel,$leyenda);
  document.getElementById('leyenda39').textContent='Puedes usar el filtro de figuras situado junto al buscador.';
  let pestana39=0;
- function desplegar(on){ficha.classList.toggle('abierta',on);abrir.setAttribute('aria-expanded',String(on));abrir.setAttribute('aria-label',on?'Cerrar panel':'Abrir panel');abrir.textContent=on?'⌄':'⌃';}
- function seleccionar39(i,abrirPanel=true){pestana39=i;$res.hidden=i!==0;capas39.hidden=i!==1;tabs39.forEach((b,j)=>{b.setAttribute('aria-selected',String(j===i));b.tabIndex=j===i?0:-1;});if(abrirPanel)desplegar(true);ficha.scrollTop=0;}
+ function desplegar(on){ficha.classList.toggle('abierta',on);abrir.setAttribute('aria-expanded',String(on));abrir.setAttribute('aria-label',on?'Cerrar panel':'Abrir panel');abrir.title=on?'Recoger panel':'Desplegar panel';if(!on){ficha.scrollTop=0;contenido.scrollTop=0;}}
+ function seleccionar39(i,abrirPanel=true){pestana39=i;$res.hidden=i!==0;capas39.hidden=i!==1;tabs39.forEach((b,j)=>{b.setAttribute('aria-selected',String(j===i));b.tabIndex=j===i?0:-1;});if(abrirPanel)desplegar(true);ficha.scrollTop=0;contenido.scrollTop=0;}
  tabs39.forEach((b,i)=>{b.onclick=()=>seleccionar39(i);b.onkeydown=e=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();const j=e.key==='Home'?0:e.key==='End'?1:1-i;seleccionar39(j);tabs39[j].focus();}};});
  abrir.onclick=()=>desplegar(!ficha.classList.contains('abierta'));
  new MutationObserver(()=>{if(pestana39===1)return;if(modo==='explorar')desplegar(!!filtro20);else if(modo==='provincia'&&!provincia20)desplegar(false);else desplegar(!!$res.children.length);}).observe($res,{childList:true});
@@ -846,3 +846,6 @@ function descargar3(data,name,type){const a=el('a');a.href=URL.createObjectURL(n
  window.addEventListener('focus',()=>actualizarCorrecciones34());
  setInterval(()=>{if(!document.hidden)actualizarCorrecciones34()},300000);
 })();
+
+/* Ajuste de altura a la ventana visible en el móvil. */
+(()=>{const v=window.visualViewport;function ajustar310(){const h=v&&v.scale===1?Math.min(window.innerHeight,v.height):window.innerHeight;if(h>0)document.documentElement.style.setProperty('--visible-height310',h+'px');}ajustar310();window.addEventListener('resize',ajustar310);v?.addEventListener('resize',ajustar310);})();
