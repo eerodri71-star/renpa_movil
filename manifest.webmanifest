@@ -1,5 +1,5 @@
 {
-  "name": "AIS Andalucía · Consulta, análisis y gestión territorial",
+  "name": "AIS Andalucía",
   "short_name": "AIS Andalucía",
   "start_url": "./",
   "scope": "./",
@@ -25,5 +25,5 @@
       "purpose": "maskable"
     }
   ],
-  "description": "Herramienta de apoyo a la consulta, análisis y gestión de información territorial de las Áreas de Influencia Socioeconómica de Espacios Naturales Protegidos de Andalucía."
+  "description": "Consulta, análisis y gestión de información territorial de las Áreas de Influencia Socioeconómica de Espacios Naturales Protegidos de Andalucía."
 }
