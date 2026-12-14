@@ -67,10 +67,12 @@
  let loading;
  function load(){
   if(!loading){
-   loading=Promise.all([fetch('data/punto-indice.json?v=37'),fetch('data/punto-original.bin?v=37')]).then(async ([i,b])=>{
-    if(!i.ok||!b.ok)throw Error('Cartografía original no disponible');
-    return create(await i.json(),await b.arrayBuffer());
-   }).catch(err=>{loading=null;throw err;});
+   loading=(async()=>{
+    const i=await fetch('data/punto-indice.json?v=20261214T145131Z');if(!i.ok)throw Error('Índice cartográfico no disponible');const index=await i.json();
+    const parts=index.parts||['punto-original.bin'];if(!Array.isArray(parts)||parts.some(p=>!/^punto-original(?:-\d{3})?\.bin$/.test(p)))throw Error('Índice de archivos incompatible');
+    const buffers=await Promise.all(parts.map(async p=>{const r=await fetch('data/'+p+'?v=20261214T145131Z');if(!r.ok)throw Error('Cartografía de punto incompleta');return new Uint8Array(await r.arrayBuffer());}));
+    const bytes=buffers.reduce((a,b)=>a+b.length,0);if(bytes!==index.bytes)throw Error('Cartografía de punto incompatible');const result=new Uint8Array(bytes);let offset=0;for(const b of buffers){result.set(b,offset);offset+=b.length;}return create(index,result.buffer);
+   })().catch(err=>{loading=null;throw err;});
   }
   return loading;
  }
