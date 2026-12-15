@@ -1,20 +1,38 @@
-const CACHE='renpa-movil-ais20-20261214T145131Z-part4-mpna-gestos1-updatefix1';
-const CORE=["js/mpna-core.js?v=14","js/mpna.js?v=20261215-gestos1","css/mpna.css?v=21","data/mpna.json?v=20261214T145131Z","data/mpna-municipios.json?v=20261214T145131Z","index.html","js/punto-original.js?v=20261214T145131Z-part4","css/styles.css?v=ais14r1","js/public.js?v=20261214T145131Z-ui1","js/tutorial.js?v=313","manifest.webmanifest","manifest.webmanifest?v=ais14r1","assets/cabecera.png","icon-180.png","icon-192.png","icon-512.png","miniatura-ais-andalucia-13.png","data/estadisticas.js?v=20261214T145131Z","data/RENPA_datos.js?v=20261214T145131Z","data/RENPA_geo.js?v=20261214T145131Z-part4","data/RENPA_espacios_completos.js?v=20261214T145131Z","config-publicacion.js","correcciones-iniciales.js?v=20261214T145131Z","cargar-correcciones.js?v=20261214T145131Z-ui1","data/punto-indice.json?v=20261214T145131Z-part4","data/RENPA_geo-part-001.js?v=20261214T145131Z-part4","data/RENPA_geo-part-002.js?v=20261214T145131Z-part4","data/RENPA_geo-part-003.js?v=20261214T145131Z-part4","data/RENPA_geo-part-004.js?v=20261214T145131Z-part4","data/RENPA_geo-part-005.js?v=20261214T145131Z-part4","data/punto-original-001.bin?v=20261214T145131Z-part4","data/punto-original-002.bin?v=20261214T145131Z-part4","data/punto-original-003.bin?v=20261214T145131Z-part4","data/punto-original-004.bin?v=20261214T145131Z-part4","data/punto-original-005.bin?v=20261214T145131Z-part4","data/punto-original-006.bin?v=20261214T145131Z-part4"];
+const CACHE='renpa-movil-ais-2.0.1-20261215-r1';
+const CORE=["js/mpna-core.js?v=14","js/mpna-2.0.1.js","css/mpna-2.0.1.css","data/mpna.json?v=20261214T145131Z","data/mpna-municipios.json?v=20261214T145131Z","index.html","js/punto-original.js?v=20261214T145131Z-part4","css/styles.css?v=ais14r1","js/public.js?v=20261214T145131Z-ui1","js/tutorial.js?v=313","manifest.webmanifest","manifest.webmanifest?v=ais14r1","assets/cabecera.png","icon-180.png","icon-192.png","icon-512.png","miniatura-ais-andalucia-13.png","data/estadisticas.js?v=20261214T145131Z","data/RENPA_datos.js?v=20261214T145131Z","data/RENPA_geo.js?v=20261214T145131Z-part4","data/RENPA_espacios_completos.js?v=20261214T145131Z","config-publicacion.js","correcciones-iniciales.js?v=20261214T145131Z","cargar-correcciones.js?v=20261214T145131Z-ui1","data/punto-indice.json?v=20261214T145131Z-part4","data/RENPA_geo-part-001.js?v=20261214T145131Z-part4","data/RENPA_geo-part-002.js?v=20261214T145131Z-part4","data/RENPA_geo-part-003.js?v=20261214T145131Z-part4","data/RENPA_geo-part-004.js?v=20261214T145131Z-part4","data/RENPA_geo-part-005.js?v=20261214T145131Z-part4","data/punto-original-001.bin?v=20261214T145131Z-part4","data/punto-original-002.bin?v=20261214T145131Z-part4","data/punto-original-003.bin?v=20261214T145131Z-part4","data/punto-original-004.bin?v=20261214T145131Z-part4","data/punto-original-005.bin?v=20261214T145131Z-part4","data/punto-original-006.bin?v=20261214T145131Z-part4"];
+const REQUIRED={"js/mpna-2.0.1.js": "05216931388a10cb56c16ee25c83e16c011738953e753ff3186e3df68180a9fa", "css/mpna-2.0.1.css": "7b18509d1dd7eef38e73b7e0828b3ace01a72c15048a1a074766ffacf4708998", "index.html": "d00c3d239adae5cbdebdfb700e664ab72d4ac7267993f05820300481c1d43d89"};
+const REUSABLE={"data/mpna-municipios.json?v=20261214T145131Z": "b1d5b1a3351ae1f882b6d974b7ce923c0a9f61f88c17df43fb0c19812cc5f2bd", "data/RENPA_geo.js?v=20261214T145131Z-part4": "5c8f1695871b4101835e98c50e32e6467a9d1e55691362891d7705bc6e924c10", "data/RENPA_espacios_completos.js?v=20261214T145131Z": "b756885a1a0a3673171e7e0a18ff95782164c6903dc40edb22e8426c75424d48", "data/RENPA_geo-part-001.js?v=20261214T145131Z-part4": "f821be5aab212aa7d18c493002fc9c2c148ff9b9042e21e5abcb04f329b27219", "data/RENPA_geo-part-002.js?v=20261214T145131Z-part4": "f46fa901ab82727d7610e83f30c6ef37e052f9853c6521982f6c2492d8257587", "data/RENPA_geo-part-003.js?v=20261214T145131Z-part4": "0fb72d3327a2c0a8486eb52982904a942cf0cc93142e68a79675082bac25aca4", "data/RENPA_geo-part-004.js?v=20261214T145131Z-part4": "bb22c676339f05f138738753babd8296bf45e325df6928307bd2cd14bf4a4a68", "data/RENPA_geo-part-005.js?v=20261214T145131Z-part4": "98015aa9e7107f16ba389bb9f2f08c50bb1facb910ea47fdfc03927943792bb4", "data/punto-original-001.bin?v=20261214T145131Z-part4": "d83e107c074a78542fbaea1efe988f2d0cffa945d0ce8df572f200f304ff24ab", "data/punto-original-002.bin?v=20261214T145131Z-part4": "4fb442e75f1093f9a8ce416429c0708f2bf91d1b665607df942227add17e2af6", "data/punto-original-003.bin?v=20261214T145131Z-part4": "7c2ecb32728e7349c45b42eeda21deac40c8fd47ffe2b88f464b2706ee8ed5b9", "data/punto-original-004.bin?v=20261214T145131Z-part4": "287ca1e9e88211597816d4cad6ec58bb19d7399db41830aa3743e4e69eb7bc14", "data/punto-original-005.bin?v=20261214T145131Z-part4": "fb8576e999dcb2234b6753217085ffa9d3b44296f41ae5ed8da89ff85b695fbe"};
 const absolute=p=>new URL(p,self.registration.scope).href;
 // Preparar una versión completa, con reintentos y sin tocar la anterior.
 const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 async function notify(message){
  try{for(const client of await self.clients.matchAll({type:'window',includeUncontrolled:true}))client.postMessage({kind:'AIS_UPDATE',...message});}catch(_){}
 }
+async function sha256(response){
+ const bytes=await crypto.subtle.digest('SHA-256',await response.clone().arrayBuffer());
+ return Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('');
+}
+async function reuseVerified(c,path){
+ if(!REUSABLE[path])return false;
+ for(const name of await caches.keys()){
+  if(name===CACHE||!name.startsWith('renpa-movil-'))continue;
+  const previous=await (await caches.open(name)).match(absolute(path));
+  if(previous&&previous.ok&&await sha256(previous)===REUSABLE[path]){await c.put(absolute(path),previous);return true;}
+ }
+ return false;
+}
 async function download(c,path){
+ if(await reuseVerified(c,path))return;
  let failure;
  for(let attempt=1;attempt<=3;attempt++){
   const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),45000);
   try{
-   const request=new Request(absolute(path),{cache:'reload',signal:controller.signal});
+   const url=path==='index.html'?absolute('index.html?ais-release=2.0.1'):absolute(path);
+   const request=new Request(url,{cache:'reload',signal:controller.signal});
    const response=await fetch(request);
    if(!response.ok)throw Error('HTTP '+response.status);
    if(path!=='index.html' && /text\/html/i.test(response.headers.get('content-type')||''))throw Error('el servidor devolvió HTML en lugar del archivo');
+   if(REQUIRED[path]&&await sha256(response)!==REQUIRED[path])throw Error('el archivo publicado no corresponde a la versión 2.0.1');
    await c.put(absolute(path),response);return;
   }catch(error){failure=error;if(error.name==='QuotaExceededError')break;}
   finally{clearTimeout(timeout);}
