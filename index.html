@@ -81,8 +81,27 @@
 <script src="correcciones-iniciales.js?v=20261214T145131Z"></script>
 <script src="cargar-correcciones.js?v=20261214T145131Z-ui1"></script>
 <script>
-window.RENPA_CARGAR_CORRECCIONES().catch(console.error).finally(function(){
- const s=document.createElement('script');s.src='js/public.js?v=20261218-mpn"",reg,checking=false,reloading=false,hadController=!!navigator.serviceWorker.controller;
+(async function(){
+ const status=document.getElementById('homeLoading');
+ const report=e=>{console.error('AIS: arranque',e);status.hidden=false;status.textContent='No se ha podido cargar la cartografía. '+(e.message||'Comprueba los archivos publicados.');};
+ function loadScript(url){return new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=url;s.onload=resolve;s.onerror=()=>reject(new Error('Falta el archivo '+url.split('?')[0]));document.body.appendChild(s);});}
+ try {
+  if(typeof DATOS==='undefined'||typeof GEO==='undefined')throw new Error('Faltan los datos cartográficos.');
+  const codes=Object.keys(DATOS);
+  const complete=()=>codes.every(c=>Object.prototype.hasOwnProperty.call(GEO,c));
+  
+  if(!complete())throw new Error('La cartografía municipal está incompleta.');
+  try{await window.RENPA_CARGAR_CORRECCIONES();}catch(e){console.error('AIS: correcciones',e);}
+  await loadScript('js/public.js?v=20261218-mpn');
+  if(!status.hidden)throw new Error('No se pudo iniciar el visor. Comprueba js/public.js.');
+ } catch(e){report(e);}
+})();
+</script>
+<script>
+(()=>{
+ const btn=document.getElementById('checkUpdate'),status=document.getElementById('updateStatus');
+ if(!('serviceWorker' in navigator)){btn.disabled=true;status.textContent='Actualizaciones automáticas no disponibles en este navegador.';return;}
+ let failureDetail="",reg,checking=false,reloading=false,hadController=!!navigator.serviceWorker.controller;
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadController&&!reloading){reloading=true;location.reload();}else{hadController=true;status.textContent='Aplicación preparada para usar sin conexión.';}});
  navigator.serviceWorker.addEventListener('message',e=>{const m=e.data;if(!m||m.kind!=='AIS_UPDATE')return;if(m.phase==='progress'){failureDetail='';status.textContent='Preparando archivos: '+m.done+' de '+m.total+'…';}else if(m.phase==='error'){failureDetail=m.detail;status.textContent='No se pudo preparar la versión: '+m.detail+'. Puedes seguir usando la versión guardada.';}});
  function watch(w){if(!w)return;failureDetail='';status.textContent='Preparando archivos de la aplicación…';w.addEventListener('statechange',()=>{if(w.state==='redundant')status.textContent=failureDetail?'No se pudo preparar la versión: '+failureDetail+'. Puedes seguir usando la versión guardada.':'No se pudo preparar la versión. Vuelve a intentarlo. Si persiste, comprueba los archivos publicados y el almacenamiento.';if(w.state==='activated')status.textContent='Versión preparada.';});}
