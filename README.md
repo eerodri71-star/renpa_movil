@@ -36,7 +36,7 @@ Las consultas territoriales incluyen filtros por figuras de protección, leyenda
 
 ## Marca Parque Natural
 
-El módulo de la Marca Parque Natural facilita el conocimiento de la distribución territorial de los establecimientos certificados y sirve de apoyo a las actuaciones de promoción, dinamización socioeconómica y captación de nuevas empresas.
+El módulo MPN facilita el conocimiento de la distribución territorial de los establecimientos certificados y sirve de apoyo a las actuaciones de promoción, dinamización socioeconómica y captación de nuevas empresas.
 
 | Categoría | Información disponible |
 | :--- | :--- |
@@ -63,7 +63,7 @@ El icono de AIS Andalucía quedará disponible en la pantalla de inicio del disp
 
 La aplicación guarda sus archivos y datos locales mediante un *service worker*. En la primera visita, mantén la conexión hasta que indique que está preparada para utilizarse sin conexión.
 
-- Las consultas territoriales y el último catálogo de la Marca disponible pueden utilizarse con los archivos locales almacenados.
+- Las consultas territoriales y el último catálogo MPN disponible pueden utilizarse con los archivos locales almacenados.
 - Los mapas base externos y la descarga de nuevas ediciones necesitan conexión a Internet.
 - Para recibir cambios, abre la aplicación con conexión y utiliza **Buscar actualizaciones** cuando sea necesario.
 
@@ -78,7 +78,7 @@ La aplicación utiliza cartografía de trabajo derivada de estas fuentes, con co
 Consulta las fuentes originales en [REDIAM](https://www.juntadeandalucia.es/medioambiente/portal/acceso-rediam) y [DERA — Instituto de Estadística y Cartografía de Andalucía](https://www.juntadeandalucia.es/institutodeestadisticaycartografia/).
 ## Información técnica
 
-Aplicación web desarrollada en HTML, CSS y JavaScript, publicada mediante GitHub Pages. Los datos cartográficos se preparan previamente mediante operaciones SIG y se distribuyen en archivos locales optimizados para la consulta. El catálogo de la Marca se actualiza a través del repositorio de datos compartidos.
+Aplicación web desarrollada en HTML, CSS y JavaScript, publicada mediante GitHub Pages. Los datos cartográficos se preparan previamente mediante operaciones SIG y se distribuyen en archivos locales optimizados para la consulta. El catálogo MPN se actualiza a través del repositorio de datos compartidos.
 
 | Repositorio | Contenido |
 | :--- | :--- |
